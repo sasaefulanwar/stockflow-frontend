@@ -1,0 +1,65 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap");
+
+@import "tailwindcss";
+
+/* 🎨 Setup Theme Colors & Fonts ala v4 */
+@theme {
+  --color-pop-yellow: #ffde59;
+  --color-pop-red: #ff5757;
+  --color-pop-cyan: #5ce1e6;
+  --color-pop-dark: #111111;
+  --color-pop-bg: #fafafa;
+
+  --font-heading: "Space Grotesk", sans-serif;
+  --font-body: "Inter", sans-serif;
+
+  /* Shadow Brutalism */
+  --shadow-brutal: 6px 6px 0px #111111;
+  --shadow-brutal-sm: 3px 3px 0px #111111;
+}
+
+/* 🔧 Setup Default Base Styles */
+@layer base {
+  body {
+    /* Otomatis ter-generate dari --color-pop-bg dan --color-pop-dark */
+    @apply bg-pop-bg text-pop-dark font-body;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-heading font-bold;
+  }
+}
+
+/* 🧱 Custom Components Neo-Brutalism */
+@layer components {
+  .card-brutal {
+    @apply bg-white border-[3px] border-pop-dark shadow-brutal rounded-none p-6;
+  }
+
+  .btn-brutal {
+    @apply px-4 py-2 font-bold border-[3px] border-pop-dark shadow-brutal rounded-none transition-transform duration-200 active:shadow-none active:translate-x-[6px] active:translate-y-[6px];
+  }
+
+  /* Efek melayang sedikit saat di-hover */
+  .btn-brutal:hover {
+    transform: translate(-2px, -2px);
+  }
+
+  /* Tabel pop-art */
+  .table-brutal {
+    @apply w-full border-collapse border-[3px] border-pop-dark text-left;
+  }
+
+  .table-brutal th {
+    @apply bg-pop-dark text-white p-3 border-[3px] border-pop-dark font-heading;
+  }
+
+  .table-brutal td {
+    @apply p-3 border-[3px] border-pop-dark bg-white font-medium;
+  }
+}
